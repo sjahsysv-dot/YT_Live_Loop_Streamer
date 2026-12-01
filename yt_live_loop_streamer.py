@@ -27,7 +27,7 @@ def build_command(video_path, rtmp_url, preset_name, auto_restart_note=False):
     """Loop stream er ffmpeg command banay."""
     preset = PRESETS.get(preset_name)
     cmd = [
-        "ffmpeg",
+        find_ffmpeg() or "ffmpeg",
         "-re",                      # real-time pace e porbe
         "-stream_loop", "-1",       # infinite loop
         "-i", video_path,
@@ -49,8 +49,20 @@ def build_command(video_path, rtmp_url, preset_name, auto_restart_note=False):
 
 
 def find_ffmpeg():
-    from shutil import which
-    return which("ffmpeg")
+    """Bundled ffmpeg (EXE er vitore / pashe) age khuje, na pele system PATH e khuje."""
+from shutil import which
+    candidates = []
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        candidates += [os.path.join(meipass, "ffmpeg.exe"), os.path.join(meipass, "ffmpeg")]
+    if getattr(sys, "frozen", False):
+        candidates.append(os.path.join(os.path.dirname(sys.executable), "ffmpeg.exe"))
+    here = os.path.dirname(os.path.abspath(__file__))
+    candidates += [os.path.join(here, "ffmpeg.exe"), os.path.join(here, "ffmpeg")]
+    for c in candidates:
+        if os.path.isfile(c):
+            return c
+    return which("ffmpeg") or which("ffmpeg.exe")
 
 
 def run_selftest():
@@ -164,9 +176,9 @@ def main_gui():
         def _check_ffmpeg(self):
             ff = find_ffmpeg()
             if ff:
-                messagebox.showinfo("ffmpeg", f"ffmpeg pawa geche:\n{ff}")
+                messagebox.showinfo(find_ffmpeg() or "ffmpeg", f"ffmpeg pawa geche:\n{ff}")
             else:
-                messagebox.showerror("ffmpeg", "ffmpeg pawa jay ni!\nhttps://ffmpeg.org/download.html theke install kore PATH e add koro.")
+                messagebox.showerror(find_ffmpeg() or "ffmpeg", "ffmpeg pawa jay ni!\nhttps://ffmpeg.org/download.html theke install kore PATH e add koro.")
 
         def _log_line(self, text):
             self.log.config(state="normal")

@@ -50,7 +50,7 @@ def build_command(video_path, rtmp_url, preset_name, auto_restart_note=False):
 
 def find_ffmpeg():
     """Bundled ffmpeg (EXE er vitore / pashe) age khuje, na pele system PATH e khuje."""
-from shutil import which
+    from shutil import which
     candidates = []
     meipass = getattr(sys, "_MEIPASS", None)
     if meipass:

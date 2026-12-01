@@ -176,9 +176,9 @@ def main_gui():
         def _check_ffmpeg(self):
             ff = find_ffmpeg()
             if ff:
-                messagebox.showinfo(find_ffmpeg() or "ffmpeg", f"ffmpeg pawa geche:\n{ff}")
+                messagebox.showinfo("ffmpeg", f"ffmpeg pawa geche:\n{ff}")
             else:
-                messagebox.showerror(find_ffmpeg() or "ffmpeg", "ffmpeg pawa jay ni!\nhttps://ffmpeg.org/download.html theke install kore PATH e add koro.")
+                messagebox.showerror("ffmpeg", "ffmpeg pawa jay ni!\nhttps://ffmpeg.org/download.html theke install kore PATH e add koro.")
 
         def _log_line(self, text):
             self.log.config(state="normal")
